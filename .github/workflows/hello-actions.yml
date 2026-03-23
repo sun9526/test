@@ -1,10 +1,19 @@
-name: Hello GitHub Actions  # ×Ô¶¯»¯ÈÎÎñµÄÃû×Ö
+name: Hello GitHub Actions
 
-on: [push]  # ´¥·¢Ìõ¼ş£ºµ±ÄãÖ´ĞĞ git push Ê±Æô¶¯
+on: [push]
 
 jobs:
-  say-hello:
-    runs-on: ubuntu-latest  # ¸æËß GitHub£º¸øÎÒÕÒÒ»Ì¨×°ÁË Linux µÄĞéÄâµçÄÔÀ´ÔËĞĞ
+  safety-check: 
+    runs-on: ubuntu-latest
     steps:
-      - name: Run a greeting
-        run: echo "Hello GitHub Actions! ÎÒ¸Ğ¾õµ½ÄãÍÆËÍ´úÂëÁË£¡"
+      - name: Checkout code
+        uses: actions/checkout@v4 # 
+
+      - name: Check if README exists
+        run: |
+          if [ -f README.md ]; then
+            echo "âœ… æ£€æŸ¥é€šè¿‡ï¼šREADME.md æ–‡ä»¶å­˜åœ¨ã€‚"
+          else
+            echo "âŒ è­¦å‘Šï¼šæ‰¾ä¸åˆ° README.md æ–‡ä»¶ï¼"
+            exit 1 # å¼ºåˆ¶æŠ¥é”™ï¼Œè®©ä»»åŠ¡å˜çº¢
+          fi
