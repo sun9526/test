@@ -1,0 +1,10 @@
+name: Hello GitHub Actions  # 自动化任务的名字
+
+on: [push]  # 触发条件：当你执行 git push 时启动
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest  # 告诉 GitHub：给我找一台装了 Linux 的虚拟电脑来运行
+    steps:
+      - name: Run a greeting
+        run: echo "Hello GitHub Actions! 我感觉到你推送代码了！"
